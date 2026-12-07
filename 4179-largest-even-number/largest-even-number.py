@@ -1,17 +1,9 @@
 class Solution:
     def largestEven(self, s: str) -> str:
-        def rec(n):
-            if n=="":
-                return ""
-
-            r=int(n[-1])
-            
-            if r%2==0:
-                return n
-            else:
-                return rec(n[:-1])
-
-        return rec(s)
+        for i in range(len(s)-1,-1,-1):
+            if int(s[i]) %2 == 0:
+                return s[:i+1]
+        return ""
 
 
             
