@@ -1,20 +1,18 @@
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
-        vowels={'a','e','i','o','u'}
+        vowel={'a','e','i','o','u'}
         count=0
-        for i in range(k):
-            if s[i] in vowels:
-                count+=1
 
-        max_count=count
+        for i in range(k):
+                if s[i] in vowel:
+                    count+=1
+
+        max_sum=count
 
         for i in range(k,len(s)):
-            if s[i] in vowels:
+            if s[i] in vowel:
                 count+=1
-
-            if s[i-k] in vowels:
+            if s[i-k] in vowel:
                 count-=1
-    
-            max_count=max(count,max_count)
-
-        return max_count
+            max_sum=max(max_sum,count)
+        return max_sum
